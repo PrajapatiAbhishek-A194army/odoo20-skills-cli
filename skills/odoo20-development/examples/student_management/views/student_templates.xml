@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="my_courses">
+        <t t-call="web.layout">
+            <t t-set="title">My courses</t>
+            <main class="container">
+                <h1>My courses</h1>
+                <p t-if="not courses">No course is assigned to you.</p>
+                <ul t-else="">
+                    <li t-foreach="courses" t-as="course" t-out="course.name"/>
+                </ul>
+            </main>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="student_counter_action" model="ir.actions.client">
+        <field name="name">Student Counter</field>
+        <field name="tag">student_management.counter</field>
+    </record>
+
+    <menuitem id="student_menu_root" name="Students" groups="group_student_user" sequence="50">
+        <menuitem id="student_menu_students" action="student_student_action" sequence="10"/>
+        <menuitem id="student_menu_courses" action="student_course_action" sequence="20"/>
+        <menuitem id="student_menu_counter" action="student_counter_action" sequence="30"/>
+    </menuitem>
+</odoo>

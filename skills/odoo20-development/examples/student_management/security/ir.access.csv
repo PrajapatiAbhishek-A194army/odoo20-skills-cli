@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+student_student_user,Teacher: read own students,student.student,group_student_user,r,"[('enrollment_ids.course_id.teacher_id', '=', user.id)]"
+student_student_manager,Manager: all students,student.student,group_student_manager,crud,
+student_student_company,Students: multi-company,student.student,,crud,"[('company_id', 'in', company_ids)]"
+student_course_user,Teacher: read courses,student.course,group_student_user,r,
+student_course_manager,Manager: all courses,student.course,group_student_manager,crud,
+student_course_company,Courses: multi-company,student.course,,crud,"[('company_id', 'in', company_ids)]"
+student_enrollment_user,Teacher: grade own courses,student.enrollment,group_student_user,ru,"[('course_id.teacher_id', '=', user.id)]"
+student_enrollment_manager,Manager: all enrollments,student.enrollment,group_student_manager,crud,
+student_enrollment_company,Enrollments: multi-company,student.enrollment,,crud,"[('company_id', 'in', company_ids)]"
+student_enroll_manager,Manager: enroll wizard,student.student.enroll,group_student_manager,crud,

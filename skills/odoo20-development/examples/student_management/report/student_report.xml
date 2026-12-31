@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_student" model="ir.actions.report">
+        <field name="name">Student Transcript</field>
+        <field name="model">student.student</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">student_management.report_student</field>
+        <field name="binding_model_id" ref="model_student_student"/>
+    </record>
+
+    <template id="report_student_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2 t-field="doc.name"/>
+                <table class="table table-sm">
+                    <tr><th>Course</th><th>Score</th></tr>
+                    <tr t-foreach="doc.enrollment_ids" t-as="line">
+                        <td><span t-field="line.course_id.name"/></td>
+                        <td><span t-field="line.score"/></td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_student">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="student_management.report_student_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

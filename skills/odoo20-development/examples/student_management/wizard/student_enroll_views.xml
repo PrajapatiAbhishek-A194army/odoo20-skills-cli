@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="student_student_enroll_view_form" model="ir.ui.view">
+        <field name="name">student.student.enroll.form</field>
+        <field name="model">student.student.enroll</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="course_id"/>
+                    <field name="student_ids" widget="many2many_tags"/>
+                </group>
+                <footer>
+                    <button name="action_enroll" type="object" string="Enroll" class="btn-primary"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="student_student_enroll_action" model="ir.actions.act_window">
+        <field name="name">Enroll in Course</field>
+        <field name="res_model">student.student.enroll</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_student_student"/>
+        <field name="group_ids" eval="[Command.link(ref('group_student_manager'))]"/>
+    </record>
+</odoo>

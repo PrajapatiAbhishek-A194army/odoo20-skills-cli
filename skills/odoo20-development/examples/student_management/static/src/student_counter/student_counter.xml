@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="student_management.StudentCounter">
+        <div class="o_student_counter p-3">
+            <h2>Enrolled students: <span class="o_student_count" t-out="this.count()"/></h2>
+            <button class="btn btn-primary" t-on-click="this.onClickRefresh">Refresh</button>
+        </div>
+    </t>
+</templates>

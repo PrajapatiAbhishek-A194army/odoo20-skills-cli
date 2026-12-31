@@ -1,0 +1,12 @@
+{
+  "name": "odoo20-skills",
+  "version": "1.0.0",
+  "description": "CLI to add Odoo 20 agent skills to a workspace",
+  "bin": {
+    "odoo20-skills": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "skills/"
+  ]
+}
